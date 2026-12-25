@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Miku TikTok Live Studio Overlays — Preview</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0d111a;
+      color: #e9ffff;
+      font-family: "Segoe UI", sans-serif;
+      padding: 28px;
+    }
+    h1 {
+      font-size: 26px;
+      color: #39C5BB;
+      margin-bottom: 6px;
+    }
+    p.lead {
+      color: #9fb7c4;
+      margin-bottom: 24px;
+      font-size: 14px;
+    }
+    .grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .card {
+      background: #141b28;
+      border: 1.5px solid rgba(57, 197, 187, 0.45);
+      border-radius: 16px;
+      padding: 14px;
+      width: 300px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card h2 {
+      font-size: 15px;
+      color: #00F0FF;
+    }
+    .preview-wrap {
+      width: 270px;
+      height: 480px;
+      overflow: hidden;
+      border-radius: 10px;
+      background: repeating-conic-gradient(#1f2736 0% 25%, #181f2c 0% 50%) 50% / 20px 20px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    iframe {
+      width: 1080px;
+      height: 1920px;
+      border: 0;
+      transform: scale(0.25);
+      transform-origin: top left;
+      pointer-events: none;
+    }
+    .links {
+      display: flex;
+      gap: 8px;
+    }
+    a.btn {
+      flex: 1;
+      text-align: center;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(57, 197, 187, 0.2);
+      border: 1px solid #39C5BB;
+      color: #e9ffff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    a.btn:hover { background: rgba(57, 197, 187, 0.38); }
+    code {
+      font-size: 11px;
+      color: #ffd6f0;
+      background: #0c1018;
+      padding: 4px 6px;
+      border-radius: 6px;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <h1>♪ Hatsune Miku — TikTok Live Studio Overlays (9:16 • 1080×1920)</h1>
+  <p class="lead">
+    No TikTok Live Studio: clique em <b>Adicionar Fonte → Link (Browser Source)</b>, defina a resolução como <b>1080 × 1920</b> e cole o caminho do arquivo desejado.
+    O espaço de <b>Meta de Seguidores</b> já fica livre por padrão para você encaixar o widget oficial do TikTok Live Studio por cima!
+  </p>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Gameplay + Bongo Cam + Chat + Meta</h2>
+      <div class="preview-wrap"><iframe src="overlay-gameplay.html"></iframe></div>
+      <code>overlay-gameplay.html</code>
+      <div class="links"><a class="btn" href="overlay-gameplay.html" target="_blank">Abrir 1080×1920</a></div>
+    </div>
+
+    <div class="card">
+      <h2>Gameplay + Bongo Cam Grande + Meta</h2>
+      <div class="preview-wrap"><iframe src="overlay-gameplay-clean.html"></iframe></div>
+      <code>overlay-gameplay-clean.html</code>
+      <div class="links"><a class="btn" href="overlay-gameplay-clean.html" target="_blank">Abrir 1080×1920</a></div>
+    </div>
+
+    <div class="card">
+      <h2>Cena: Starting Soon</h2>
+      <div class="preview-wrap"><iframe src="scene.html?mode=starting"></iframe></div>
+      <code>scene.html?mode=starting</code>
+      <div class="links"><a class="btn" href="scene.html?mode=starting" target="_blank">Abrir 1080×1920</a></div>
+    </div>
+
+    <div class="card">
+      <h2>Cena: Pause (Já Volto)</h2>
+      <div class="preview-wrap"><iframe src="scene.html?mode=pause"></iframe></div>
+      <code>scene.html?mode=pause</code>
+      <div class="links"><a class="btn" href="scene.html?mode=pause" target="_blank">Abrir 1080×1920</a></div>
+    </div>
+
+    <div class="card">
+      <h2>Cena: Ending</h2>
+      <div class="preview-wrap"><iframe src="scene.html?mode=ending"></iframe></div>
+      <code>scene.html?mode=ending</code>
+      <div class="links"><a class="btn" href="scene.html?mode=ending" target="_blank">Abrir 1080×1920</a></div>
+    </div>
+
+    <div class="card">
+      <h2>Cena: Offline</h2>
+      <div class="preview-wrap"><iframe src="scene.html?mode=offline"></iframe></div>
+      <code>scene.html?mode=offline</code>
+      <div class="links"><a class="btn" href="scene.html?mode=offline" target="_blank">Abrir 1080×1920</a></div>
+    </div>
+  </div>
+</body>
+</html>

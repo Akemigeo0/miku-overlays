@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+  <title>Miku TikTok Scene — Animated</title>
+  <style>
+    :root {
+      --miku-teal: #39C5BB;
+      --miku-cyan: #00F0FF;
+      --miku-pink: #FF2E44;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #0c111b;
+      font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+    }
+
+    .scene {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+    }
+
+    .bg-room {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      object-fit: cover;
+      animation: roomBreath 9s ease-in-out infinite;
+    }
+
+    /* Soft ambient cyan/pink glow pulse */
+    .ambient-glow {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 24% 48%, rgba(0, 240, 255, 0.16), transparent 36%),
+        radial-gradient(circle at 60% 18%, rgba(255, 232, 160, 0.12), transparent 38%),
+        radial-gradient(circle at 75% 75%, rgba(255, 46, 68, 0.18), transparent 40%);
+      animation: glowPulse 4.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    /* Twinkling fairy-light stars along the top */
+    .twinkles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .twinkle {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fffbe6 0%, #39C5BB 55%, transparent 75%);
+      box-shadow: 0 0 18px #7efcf4;
+      animation: twinkle 2.4s ease-in-out infinite;
+    }
+
+    /* Monitor screen overlay aligned with miku-room.jpg monitor */
+    .monitor-screen {
+      position: absolute;
+      left: 36px;
+      top: 766px;
+      width: 428px;
+      height: 292px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      transform: perspective(860px) rotateY(15deg) rotateX(2deg) skewY(-2.4deg);
+      transform-origin: center center;
+      pointer-events: none;
+    }
+
+    .monitor-title {
+      font-size: 46px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #ECFFFF;
+      text-shadow:
+        0 0 14px var(--miku-cyan),
+        0 0 28px rgba(57, 197, 187, 0.85);
+      animation: textFloat 3.2s ease-in-out infinite;
+    }
+
+    .monitor-sub {
+      margin-top: 10px;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #FFD6DC;
+      text-shadow: 0 0 12px rgba(255, 46, 68, 0.85);
+    }
+
+    .monitor-eq {
+      margin-top: 18px;
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      height: 26px;
+    }
+    .monitor-eq span {
+      width: 6px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, var(--miku-pink), var(--miku-cyan));
+      box-shadow: 0 0 8px var(--miku-cyan);
+      animation: eq 1s ease-in-out infinite;
+    }
+    .monitor-eq span:nth-child(2n) { animation-delay: 0.18s; }
+    .monitor-eq span:nth-child(3n) { animation-delay: 0.36s; }
+    .monitor-eq span:nth-child(5n) { animation-delay: 0.55s; }
+
+    /* Top / Bottom subtle cyber-kawaii frame border */
+    .outer-border {
+      position: absolute;
+      inset: 18px;
+      border-radius: 28px;
+      border: 2.5px solid rgba(57, 197, 187, 0.55);
+      box-shadow: inset 0 0 26px rgba(0, 240, 255, 0.18), 0 0 20px rgba(57, 197, 187, 0.25);
+      pointer-events: none;
+    }
+
+    #miku-particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    @keyframes roomBreath {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.015); }
+    }
+    @keyframes glowPulse {
+      0%, 100% { opacity: 0.75; }
+      50% { opacity: 1; }
+    }
+    @keyframes twinkle {
+      0%, 100% { transform: scale(0.75); opacity: 0.4; }
+      50% { transform: scale(1.3); opacity: 1; }
+    }
+    @keyframes textFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes eq {
+      0%, 100% { height: 6px; }
+      50% { height: 24px; }
+    }
+
+    .scene-tattoo {
+      position: absolute;
+      top: 44px;
+      left: 44px;
+      z-index: 4;
+      filter: drop-shadow(0 0 12px rgba(210, 25, 45, 0.8));
+    }
+
+    .scene-brand {
+      position: absolute;
+      top: 48px;
+      right: 44px;
+      padding: 10px 22px;
+      border-radius: 16px;
+      background: rgba(12, 18, 30, 0.90);
+      border: 2px solid #D1192D;
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 2.5px;
+      color: #FF2E44;
+      text-shadow: 0 0 12px rgba(209, 25, 45, 0.85);
+      box-shadow: 0 0 16px rgba(209, 25, 45, 0.35);
+      z-index: 4;
+    }
+
+    .scene-cta-row {
+      position: absolute;
+      left: 44px;
+      bottom: 44px;
+      display: flex;
+      gap: 12px;
+      z-index: 4;
+    }
+
+    .scene-cta {
+      padding: 12px 18px;
+      border-radius: 14px;
+      background: rgba(12, 18, 30, 0.92);
+      border: 2px solid var(--miku-teal);
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: #FFFFFF;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.85);
+    }
+    .scene-cta.like { border-color: var(--miku-pink); }
+    .scene-cta.share { border-color: var(--miku-cyan); }
+
+    .scene-leek-mascot {
+      position: absolute;
+      right: 36px;
+      bottom: 36px;
+      width: 190px;
+      z-index: 4;
+      pointer-events: none;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.55));
+      animation: mikuBounce 2.8s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <img class="bg-room" src="assets/miku-room.jpg" alt="Miku Studio Room" />
+    <div class="ambient-glow"></div>
+
+    <div class="twinkles">
+      <div class="twinkle" style="left: 118px; top: 152px; animation-delay: 0.0s;"></div>
+      <div class="twinkle" style="left: 224px; top: 215px; animation-delay: 0.5s;"></div>
+      <div class="twinkle" style="left: 486px; top: 216px; animation-delay: 1.0s;"></div>
+      <div class="twinkle" style="left: 618px; top: 186px; animation-delay: 0.3s;"></div>
+      <div class="twinkle" style="left: 760px; top: 162px; animation-delay: 1.2s;"></div>
+      <div class="twinkle" style="left: 912px; top: 196px; animation-delay: 0.7s;"></div>
+    </div>
+
+    <div class="monitor-screen">
+      <div class="monitor-title" id="scene-title">STARTING SOON</div>
+      <div class="monitor-sub" id="scene-sub">♪ A LIVE JÁ VAI COMEÇAR ♪</div>
+      <div class="monitor-eq">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <canvas id="miku-particles"></canvas>
+    <div class="scene-tattoo">
+      <svg width="92" height="68" viewBox="0 0 120 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 18C12 9 19 4 29 4H34V22H26V15C22 15 20 17 20 22V50C20 55 22 57 26 57V49H34V67H29C19 67 12 62 12 53V18Z" fill="#D1192D"/>
+        <path d="M40 4H45C55 4 62 9 62 18V53C62 62 55 67 45 67H40V49H48V57C52 57 54 55 54 50V22C54 17 52 15 48 15V22H40V4Z" fill="#D1192D"/>
+        <path d="M92 4H106V67H94V22L82 34L73 25L92 4Z" fill="#D1192D"/>
+        <rect x="10" y="76" width="98" height="7" rx="2" fill="#D1192D"/>
+      </svg>
+    </div>
+    <div class="scene-brand">AKEMISTIC</div>
+    <div class="scene-cta-row">
+      <div class="scene-cta">➕ SIGA</div>
+      <div class="scene-cta like">♥ CURTA</div>
+      <div class="scene-cta share">↗ COMPARTILHE</div>
+    </div>
+    <div class="outer-border"></div>
+  </div>
+
+  <script src="miku-fx.js"></script>
+  <script>
+    const modes = {
+      starting: { title: 'STARTING SOON', sub: '♪ A LIVE JÁ VAI COMEÇAR ♪' },
+      pause:    { title: 'PAUSE',         sub: '♡ JÁ VOLTO, NÃO SAI DAÍ ♡' },
+      ending:   { title: 'ENDING',        sub: '✦ OBRIGADA POR ASSISTIR! ✦' },
+      offline:  { title: 'OFFLINE',       sub: '♪ ATÉ A PRÓXIMA LIVE ♪' }
+    };
+    const params = new URLSearchParams(location.search);
+    const mode = (params.get('mode') || 'starting').toLowerCase();
+    const cfg = modes[mode] || modes.starting;
+    document.getElementById('scene-title').textContent = params.get('title') || cfg.title;
+    document.getElementById('scene-sub').textContent = params.get('sub') || cfg.sub;
+  </script>
+</body>
+</html>
