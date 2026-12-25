@@ -1,4 +1,4 @@
-// Shared 60 FPS Hatsune Miku particle, musical-note & leek (aipo) animation for 1080x1920 overlays
+// Shared 60 FPS Hatsune Miku starlight, musical-note & leek (aipo) animation for 1080x1920 overlays
 (function () {
   const canvas = document.getElementById('miku-particles');
   if (!canvas) return;
@@ -9,20 +9,20 @@
   canvas.height = H;
 
   const symbols = ['♪', '♫', '✦', '✧'];
-  const colors = ['#39C5BB', '#00F0FF', '#FF2E44', '#A6FFF8'];
+  const colors = ['#39C5BB', '#00F0FF', '#FFF3B0', '#FF2E44', '#D8FFFF'];
 
-  const particles = Array.from({ length: 40 }, () => spawn(true));
+  const particles = Array.from({ length: 48 }, () => spawn(true));
 
   function spawn(randomY) {
     const r = Math.random();
-    const kind = r < 0.14 ? 'leek' : (r < 0.45 ? 'symbol' : 'dot');
+    const kind = r < 0.10 ? 'leek' : (r < 0.42 ? 'symbol' : 'dot');
     return {
       x: Math.random() * W,
       y: randomY ? Math.random() * H : H + 30,
-      vy: -(0.35 + Math.random() * 0.8),
-      vx: (Math.random() - 0.5) * 0.3,
-      size: kind === 'leek' ? (28 + Math.random() * 14) : (kind === 'symbol' ? (16 + Math.random() * 14) : (2.5 + Math.random() * 4)),
-      alpha: 0.25 + Math.random() * 0.5,
+      vy: -(0.28 + Math.random() * 0.65),
+      vx: (Math.random() - 0.5) * 0.24,
+      size: kind === 'leek' ? (26 + Math.random() * 12) : (kind === 'symbol' ? (16 + Math.random() * 14) : (2 + Math.random() * 3.5)),
+      alpha: 0.28 + Math.random() * 0.55,
       color: colors[Math.floor(Math.random() * colors.length)],
       symbol: kind === 'symbol' ? symbols[Math.floor(Math.random() * symbols.length)] : null,
       kind,
@@ -35,12 +35,10 @@
     ctx.save();
     ctx.translate(x, y);
     ctx.rotate(rot);
-    // White stalk
     ctx.fillStyle = '#F2FFF6';
     ctx.beginPath();
     ctx.roundRect(-s * 0.14, 0, s * 0.28, s * 0.85, s * 0.12);
     ctx.fill();
-    // Green leaves
     ctx.fillStyle = '#7CE85B';
     ctx.beginPath();
     ctx.moveTo(-s * 0.14, 0);
@@ -60,7 +58,7 @@
     for (let i = 0; i < particles.length; i++) {
       const p = particles[i];
       p.y += p.vy;
-      p.x += p.vx + Math.sin(t * 0.0012 + p.phase) * 0.22;
+      p.x += p.vx + Math.sin(t * 0.0011 + p.phase) * 0.20;
 
       if (p.y < -40) {
         particles[i] = spawn(false);
@@ -68,13 +66,13 @@
       }
 
       ctx.save();
-      ctx.globalAlpha = p.alpha * (0.75 + 0.25 * Math.sin(t * 0.003 + p.phase));
+      ctx.globalAlpha = p.alpha * (0.72 + 0.28 * Math.sin(t * 0.0028 + p.phase));
       if (p.kind === 'leek') {
-        drawLeek(p.x, p.y, p.size, p.rot + Math.sin(t * 0.002 + p.phase) * 0.18);
+        drawLeek(p.x, p.y, p.size, p.rot + Math.sin(t * 0.0018 + p.phase) * 0.16);
       } else if (p.kind === 'symbol') {
         ctx.fillStyle = p.color;
         ctx.shadowColor = p.color;
-        ctx.shadowBlur = 12;
+        ctx.shadowBlur = 14;
         ctx.font = `700 ${p.size}px "Segoe UI", sans-serif`;
         ctx.fillText(p.symbol, p.x, p.y);
       } else {

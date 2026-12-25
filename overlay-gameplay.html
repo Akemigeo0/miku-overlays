@@ -3,14 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
-  <title>Miku TikTok Overlay — Gameplay + Cam + Meta</title>
+  <title>Miku Starcloud Overlay — Gameplay + Cam + Chat (Full HD)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --miku-teal: #39C5BB;
       --miku-cyan: #00F0FF;
       --miku-pink: #FF2E44;
-      --miku-dark: #101622;
-      --miku-panel: rgba(16, 22, 34, 0.86);
+      --star-gold: #FFE885;
+      --panel-bg: rgba(11, 20, 48, 0.78);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -20,11 +23,11 @@
       height: 1920px;
       overflow: hidden;
       background: transparent;
-      font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+      font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
       color: #F4FFFF;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Outer vertical frame */
     .stage {
       position: relative;
       width: 1080px;
@@ -39,17 +42,27 @@
       position: absolute;
       top: 0; left: 0; right: 0;
       height: 112px;
-      background: linear-gradient(180deg, rgba(13, 19, 30, 0.96), rgba(13, 19, 30, 0.90));
+      background: linear-gradient(180deg, rgba(11, 20, 48, 0.96), rgba(18, 34, 78, 0.92));
       z-index: 0;
     }
+
     .backdrop-bottom {
       position: absolute;
       top: 720px; left: 0; right: 0; bottom: 0;
       background:
-        radial-gradient(circle at 82% 85%, rgba(255, 46, 68, 0.22), transparent 45%),
-        radial-gradient(circle at 18% 35%, rgba(57, 197, 187, 0.18), transparent 50%),
-        linear-gradient(180deg, rgba(13, 19, 30, 0.92), rgba(10, 15, 24, 0.97));
+        radial-gradient(circle at 82% 85%, rgba(255, 46, 68, 0.16), transparent 45%),
+        radial-gradient(circle at 18% 35%, rgba(57, 197, 187, 0.22), transparent 50%),
+        linear-gradient(180deg, rgba(18, 34, 78, 0.94) 0%, rgba(23, 43, 94, 0.96) 58%, rgba(33, 62, 122, 0.98) 100%);
       z-index: 0;
+      overflow: hidden;
+    }
+
+    .celestial-bottom {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
     }
 
     #miku-particles {
@@ -73,43 +86,49 @@
       margin-right: 26px;
     }
 
-    /* Top header */
     .top-bar {
       height: 64px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 18px;
-      border-radius: 18px;
-      background: var(--miku-panel);
-      border: 2px solid rgba(57, 197, 187, 0.55);
-      box-shadow: 0 0 22px rgba(57, 197, 187, 0.25);
+      padding: 0 20px;
+      border-radius: 999px;
+      background: var(--panel-bg);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(57, 197, 187, 0.52);
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.32), 0 0 20px rgba(57, 197, 187, 0.22);
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 12px;
-      font-weight: 900;
-      font-size: 25px;
-      letter-spacing: 2px;
+      font-weight: 800;
+      font-size: 24px;
+      letter-spacing: 2.5px;
       text-transform: uppercase;
-      color: #FF2E44;
-      text-shadow: 0 0 12px rgba(209, 25, 45, 0.75);
+      color: #FF465A;
+      text-shadow: 0 0 12px rgba(255, 46, 68, 0.65);
+    }
+
+    .tattoo-01 {
+      display: inline-flex;
+      align-items: center;
+      filter: drop-shadow(0 0 8px rgba(255, 46, 68, 0.7));
     }
 
     .live-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px;
+      padding: 7px 16px;
       border-radius: 999px;
-      background: rgba(255, 46, 68, 0.22);
-      border: 1.5px solid var(--miku-pink);
-      color: #FFD6DC;
-      font-size: 16px;
+      background: rgba(255, 46, 68, 0.20);
+      border: 1.5px solid rgba(255, 46, 68, 0.65);
+      color: #FFE4E8;
+      font-size: 15px;
       font-weight: 800;
-      letter-spacing: 1px;
+      letter-spacing: 1.4px;
     }
 
     .live-dot {
@@ -121,7 +140,7 @@
       animation: pulse 1.3s ease-in-out infinite;
     }
 
-    /* Edge-to-edge ("borda infinita") transparent Gameplay Window: 1080 x 608 (16:9) */
+    /* Exact 16:9 transparent Gameplay Window: 1080 x 608 */
     .gameplay-frame {
       position: relative;
       width: 1080px;
@@ -136,8 +155,8 @@
       position: absolute;
       left: 0;
       right: 0;
-      height: 6px;
-      background: linear-gradient(90deg, var(--miku-cyan), var(--miku-teal), var(--miku-pink), var(--miku-cyan));
+      height: 5px;
+      background: linear-gradient(90deg, var(--miku-cyan), var(--miku-teal), var(--star-gold), var(--miku-pink), var(--miku-cyan));
       background-size: 260% 100%;
       animation: borderFlow 6s ease infinite;
       box-shadow: 0 0 20px rgba(57, 197, 187, 0.65);
@@ -152,12 +171,11 @@
       background: transparent;
     }
 
-    /* Miku hair-tie ribbon badges on corners */
     .corner-tie {
       position: absolute;
       width: 34px;
       height: 18px;
-      background: #1B212E;
+      background: #0F1A3A;
       border: 2.5px solid var(--miku-pink);
       border-radius: 6px;
       box-shadow: 0 0 12px rgba(255, 46, 68, 0.75);
@@ -166,15 +184,15 @@
     .corner-tie.tl { top: -8px; left: 26px; transform: rotate(-12deg); }
     .corner-tie.tr { top: -8px; right: 26px; transform: rotate(12deg); }
 
-    /* Clean open frame for TikTok Live Studio native Follower Goal widget */
     .goal-card {
       position: relative;
       padding: 12px;
       height: 112px;
-      border-radius: 20px;
-      background: var(--miku-panel);
-      border: 2px solid rgba(57, 197, 187, 0.6);
-      box-shadow: 0 0 20px rgba(57, 197, 187, 0.2);
+      border-radius: 22px;
+      background: var(--panel-bg);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(57, 197, 187, 0.52);
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.30), 0 0 20px rgba(57, 197, 187, 0.18);
       display: flex;
       flex-shrink: 0;
     }
@@ -182,38 +200,9 @@
     .goal-slot-area {
       width: 100%;
       height: 100%;
-      border-radius: 12px;
-      background: rgba(8, 12, 20, 0.45);
-      border: 1.5px dashed rgba(57, 197, 187, 0.3);
-    }
-
-    .goal-title {
-      color: var(--miku-cyan);
-      text-shadow: 0 0 10px rgba(0, 240, 255, 0.45);
-    }
-
-    .goal-count {
-      color: #FF8A98;
-    }
-
-    .goal-track {
-      position: relative;
-      height: 28px;
-      border-radius: 999px;
-      background: rgba(8, 12, 20, 0.9);
-      border: 1.5px solid rgba(255, 255, 255, 0.14);
-      overflow: hidden;
-    }
-
-    .goal-fill {
-      height: 100%;
-      width: 68%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--miku-teal), var(--miku-cyan), var(--miku-pink));
-      background-size: 200% 100%;
-      animation: barShimmer 3.5s linear infinite;
-      box-shadow: 0 0 18px rgba(0, 240, 255, 0.65);
-      transition: width 0.5s ease;
+      border-radius: 14px;
+      background: rgba(8, 14, 34, 0.45);
+      border: 1.5px dashed rgba(166, 255, 248, 0.32);
     }
 
     .cta-row {
@@ -229,37 +218,30 @@
       justify-content: center;
       gap: 10px;
       height: 54px;
-      border-radius: 16px;
-      background: rgba(12, 18, 30, 0.94);
-      border: 2.5px solid var(--miku-teal);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45), 0 0 14px rgba(57, 197, 187, 0.28);
-      font-size: 21px;
-      font-weight: 900;
+      border-radius: 999px;
+      background: rgba(11, 20, 48, 0.86);
+      border: 2px solid var(--miku-teal);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), 0 0 16px rgba(57, 197, 187, 0.28);
+      font-size: 20px;
+      font-weight: 800;
       letter-spacing: 1.4px;
       text-transform: uppercase;
       color: #FFFFFF;
-      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.85);
       animation: ctaGlow 3.6s ease-in-out infinite;
     }
 
     .cta-btn.like {
       border-color: var(--miku-pink);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45), 0 0 16px rgba(255, 46, 68, 0.42);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), 0 0 16px rgba(255, 46, 68, 0.38);
       animation-delay: 1.2s;
     }
 
     .cta-btn.share {
       border-color: var(--miku-cyan);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45), 0 0 14px rgba(0, 240, 255, 0.3);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), 0 0 16px rgba(0, 240, 255, 0.30);
       animation-delay: 2.4s;
     }
 
-    @keyframes ctaGlow {
-      0%, 100% { transform: translateY(0); filter: brightness(1); }
-      50% { transform: translateY(-2px); filter: brightness(1.18); }
-    }
-
-    /* Bottom area: Cam (Bongo Miku) + Chat */
     .bottom-grid {
       flex: 1;
       display: flex;
@@ -270,10 +252,11 @@
 
     .panel-box {
       position: relative;
-      border-radius: 24px;
-      background: var(--miku-panel);
-      border: 2.5px solid rgba(57, 197, 187, 0.65);
-      box-shadow: 0 0 24px rgba(57, 197, 187, 0.22);
+      border-radius: 26px;
+      background: var(--panel-bg);
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(57, 197, 187, 0.58);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.34), 0 0 24px rgba(57, 197, 187, 0.20);
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -283,25 +266,25 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 20px;
-      background: linear-gradient(90deg, rgba(57, 197, 187, 0.24), rgba(255, 46, 68, 0.22));
-      border-bottom: 1.5px solid rgba(57, 197, 187, 0.35);
-      font-size: 19px;
+      padding: 12px 22px;
+      background: linear-gradient(90deg, rgba(57, 197, 187, 0.22), rgba(255, 46, 68, 0.18));
+      border-bottom: 1.5px solid rgba(166, 255, 248, 0.28);
+      font-size: 18px;
       font-weight: 800;
-      letter-spacing: 1.4px;
+      letter-spacing: 1.6px;
       text-transform: uppercase;
-      color: #DDFDFB;
+      color: #E6FFFF;
     }
 
     .cam-box {
-      height: 390px;
+      height: 410px;
       flex-shrink: 0;
     }
 
     .cam-inner {
       flex: 1;
       position: relative;
-      background: radial-gradient(circle at 50% 60%, rgba(57, 197, 187, 0.12), rgba(10, 14, 22, 0.65));
+      background: radial-gradient(circle at 50% 60%, rgba(57, 197, 187, 0.12), rgba(8, 14, 34, 0.55));
     }
 
     .chat-box {
@@ -314,51 +297,46 @@
       position: relative;
     }
 
-    /* Animated Equalizer Footer */
     .eq-bar {
       display: flex;
       align-items: flex-end;
       justify-content: center;
       gap: 7px;
-      height: 26px;
+      height: 24px;
     }
     .eq-bar span {
       width: 6px;
       border-radius: 99px;
-      background: linear-gradient(180deg, var(--miku-pink), var(--miku-cyan));
+      background: linear-gradient(180deg, var(--star-gold), var(--miku-cyan), var(--miku-pink));
       animation: eq 1.1s ease-in-out infinite;
     }
     .eq-bar span:nth-child(2n) { animation-delay: 0.2s; }
     .eq-bar span:nth-child(3n) { animation-delay: 0.45s; }
     .eq-bar span:nth-child(5n) { animation-delay: 0.7s; }
 
-    @keyframes borderFlow {
-      0%, 100% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-    }
-    @keyframes barShimmer {
-      0% { background-position: 0% 0%; }
-      100% { background-position: 200% 0%; }
-    }
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.25); opacity: 0.6; }
-    }
-    @keyframes eq {
-      0%, 100% { height: 6px; }
-      50% { height: 24px; }
-    }
-    .tattoo-01 {
-      display: inline-flex;
-      align-items: center;
-      filter: drop-shadow(0 0 8px rgba(210, 25, 45, 0.75));
-    }
+    @keyframes ctaGlow { 0%, 100% { transform: translateY(0); filter: brightness(1); } 50% { transform: translateY(-2px); filter: brightness(1.15); } }
+    @keyframes borderFlow { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+    @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.25); opacity: 0.6; } }
+    @keyframes eq { 0%, 100% { height: 6px; } 50% { height: 22px; } }
   </style>
 </head>
 <body>
   <div class="stage">
     <div class="backdrop-top"></div>
-    <div class="backdrop-bottom"></div>
+    <div class="backdrop-bottom">
+      <svg class="celestial-bottom" viewBox="0 0 1080 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="960" cy="240" r="260" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" stroke-dasharray="14 16" />
+        <circle cx="120" cy="960" r="280" stroke="rgba(166,255,248,0.22)" stroke-width="1.5" />
+        <path d="M980 80 L985 92 L998 94 L988 103 L990 116 L980 110 L970 116 L972 103 L962 94 L975 92 Z" fill="rgba(255,232,133,0.75)" />
+        <path d="M64 340 L68 350 L79 352 L71 359 L73 370 L64 364 L55 370 L57 359 L49 352 L60 350 Z" fill="rgba(121,255,244,0.7)" />
+        <g opacity="0.18">
+          <circle cx="80" cy="1175" r="110" fill="#F8FDFF" />
+          <circle cx="240" cy="1195" r="95" fill="#F8FDFF" />
+          <circle cx="840" cy="1195" r="95" fill="#F8FDFF" />
+          <circle cx="1000" cy="1175" r="115" fill="#F8FDFF" />
+        </g>
+      </svg>
+    </div>
 
     <canvas id="miku-particles"></canvas>
 
@@ -366,11 +344,11 @@
       <div class="top-bar">
         <div class="brand">
           <span class="tattoo-01" title="Hatsune Miku 01">
-            <svg width="56" height="42" viewBox="0 0 120 88" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M12 18C12 9 19 4 29 4H34V22H26V15C22 15 20 17 20 22V50C20 55 22 57 26 57V49H34V67H29C19 67 12 62 12 53V18Z" fill="#D1192D"/>
-              <path d="M40 4H45C55 4 62 9 62 18V53C62 62 55 67 45 67H40V49H48V57C52 57 54 55 54 50V22C54 17 52 15 48 15V22H40V4Z" fill="#D1192D"/>
-              <path d="M92 4H106V67H94V22L82 34L73 25L92 4Z" fill="#D1192D"/>
-              <rect x="10" y="76" width="98" height="7" rx="2" fill="#D1192D"/>
+            <svg width="52" height="38" viewBox="0 0 120 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 18C12 9 19 4 29 4H34V22H26V15C22 15 20 17 20 22V50C20 55 22 57 26 57V49H34V67H29C19 67 12 62 12 53V18Z" fill="#FF2E44"/>
+              <path d="M40 4H45C55 4 62 9 62 18V53C62 62 55 67 45 67H40V49H48V57C52 57 54 55 54 50V22C54 17 52 15 48 15V22H40V4Z" fill="#FF2E44"/>
+              <path d="M92 4H106V67H94V22L82 34L73 25L92 4Z" fill="#FF2E44"/>
+              <rect x="10" y="76" width="98" height="7" rx="2" fill="#FF2E44"/>
             </svg>
           </span>
           AKEMISTIC
@@ -397,8 +375,8 @@
       <div class="bottom-grid">
         <div class="panel-box cam-box">
           <div class="panel-label">
-            <span>♡ BONGO MIKU CAM</span>
-            <span style="color: var(--miku-pink); font-size: 15px;">♪ 01</span>
+            <span>✦ BONGO MIKU CAM</span>
+            <span style="color: var(--star-gold); font-size: 15px;">♪ 01</span>
           </div>
           <div class="cam-inner"></div>
         </div>
