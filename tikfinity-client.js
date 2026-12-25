@@ -174,10 +174,32 @@
   `;
   document.head.appendChild(style);
 
-  // Build Goal UI inside #goal-slot-area
+  const goalWidgetUrl = params.get('goalWidget') || '';
+  const alertWidgetUrl = params.get('alertWidget') || '';
+
+  const stage = document.querySelector('.stage') || document.body;
+
+  // Optional full-screen transparent TikFinity Alerts / My Actions widget
+  if (alertWidgetUrl) {
+    const alertFrame = document.createElement('iframe');
+    alertFrame.src = alertWidgetUrl;
+    alertFrame.allowTransparency = 'true';
+    alertFrame.style.cssText = 'position:absolute;inset:0;width:1080px;height:1920px;border:0;background:transparent;pointer-events:none;z-index:25;';
+    stage.appendChild(alertFrame);
+  }
+
+  // Build Goal UI inside #goal-slot-area (or embed TikFinity Goal Widget if goalWidgetUrl is provided)
   const goalSlot = document.getElementById('goal-slot-area');
   let goalTitleEl, goalCurrentEl, goalTargetEl, goalFillEl;
-  if (goalSlot) {
+  if (goalSlot && goalWidgetUrl) {
+    goalSlot.style.cssText = 'width:100%;height:100%;border-radius:14px;overflow:hidden;border:0;background:transparent;';
+    goalSlot.innerHTML = '';
+    const goalFrame = document.createElement('iframe');
+    goalFrame.src = goalWidgetUrl;
+    goalFrame.allowTransparency = 'true';
+    goalFrame.style.cssText = 'width:100%;height:100%;border:0;background:transparent;';
+    goalSlot.appendChild(goalFrame);
+  } else if (goalSlot) {
     goalSlot.className = 'miku-goal-wrap';
     goalSlot.innerHTML = `
       <div class="miku-goal-header">
@@ -197,7 +219,6 @@
   }
 
   // Toast element
-  const stage = document.querySelector('.stage') || document.body;
   const toastEl = document.createElement('div');
   toastEl.className = 'miku-toast';
   stage.appendChild(toastEl);
@@ -246,7 +267,7 @@
   }
 
   function renderGoal(bump) {
-    if (!goalSlot) return;
+    if (!goalSlot || !goalTitleEl) return;
     const pct = Math.min(100, Math.max(0, (state.followers / Math.max(1, state.goal)) * 100));
     const reached = state.followers >= state.goal;
     goalTitleEl.textContent = reached ? `★ ${state.goalTitle} BATIDA!` : `✦ ${state.goalTitle}`;

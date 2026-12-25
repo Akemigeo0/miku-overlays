@@ -144,6 +144,14 @@
       <label>Meta</label>
       <input type="number" id="cfg-goal" value="100" min="1" />
     </div>
+    <div class="field">
+      <label>Widget Meta TikFinity (opcional)</label>
+      <input type="text" id="cfg-goal-widget" class="wide" placeholder="https://widgets.tikfinity.com/..." />
+    </div>
+    <div class="field">
+      <label>Widget Alertas TikFinity (opcional)</label>
+      <input type="text" id="cfg-alert-widget" class="wide" placeholder="https://widgets.tikfinity.com/..." />
+    </div>
     <label class="chk"><input type="checkbox" id="cfg-demo" /> Modo Demo (simular eventos)</label>
     <label class="chk"><input type="checkbox" id="cfg-debug" checked /> Mostrar status TikFinity</label>
   </div>
@@ -204,11 +212,15 @@
       const title = document.getElementById('cfg-title').value.trim();
       const followers = document.getElementById('cfg-followers').value;
       const goal = document.getElementById('cfg-goal').value;
+      const goalWidget = document.getElementById('cfg-goal-widget').value.trim();
+      const alertWidget = document.getElementById('cfg-alert-widget').value.trim();
       const demo = document.getElementById('cfg-demo').checked;
       const debug = document.getElementById('cfg-debug').checked;
       if (title && title !== 'META DE SEGUIDORES') p.set('goalTitle', title);
       p.set('followers', followers || '0');
       p.set('goal', goal || '100');
+      if (goalWidget) p.set('goalWidget', goalWidget);
+      if (alertWidget) p.set('alertWidget', alertWidget);
       if (demo) p.set('demo', '1');
       if (debug) p.set('debug', '1');
       return '?' + p.toString();
@@ -235,7 +247,7 @@
       setTimeout(() => btn.textContent = old, 1500);
     }
 
-    ['cfg-title', 'cfg-followers', 'cfg-goal', 'cfg-demo', 'cfg-debug'].forEach(id => {
+    ['cfg-title', 'cfg-followers', 'cfg-goal', 'cfg-goal-widget', 'cfg-alert-widget', 'cfg-demo', 'cfg-debug'].forEach(id => {
       document.getElementById(id).addEventListener('input', updateLinks);
       document.getElementById(id).addEventListener('change', updateLinks);
     });
