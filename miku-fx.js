@@ -9,7 +9,7 @@
   canvas.height = H;
 
   const symbols = ['♪', '♫', '✦', '✧'];
-  const colors = ['#39C5BB', '#00F0FF', '#FFF3B0', '#FF2E44', '#D8FFFF'];
+  const colors = ['#39C5BB', '#00F0FF', '#FF2E44', '#FF6B7D', '#A6FFF8'];
 
   const particles = Array.from({ length: 48 }, () => spawn(true));
 

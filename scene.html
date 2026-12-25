@@ -10,12 +10,12 @@
   <style>
     :root {
       --miku-teal: #39C5BB;
-      --miku-cyan: #00F0FF;
-      --miku-pink: #FF2E44;
-      --star-gold: #FFE885;
-      --sky-top: #0B1430;
-      --sky-mid: #172B5E;
-      --sky-low: #234382;
+      --miku-cyan: #79FFF4;
+      --miku-red: #E61E36;
+      --miku-pink: #FF3B53;
+      --sky-top: #071D22;
+      --sky-mid: #0E3A42;
+      --sky-low: #175C65;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -24,7 +24,7 @@
       width: 1080px;
       height: 1920px;
       overflow: hidden;
-      background: #0B1430;
+      background: #071D22;
       font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
       color: #F4FFFF;
       -webkit-font-smoothing: antialiased;
@@ -36,26 +36,24 @@
       height: 1920px;
       overflow: hidden;
       background:
-        radial-gradient(circle at 22% 24%, rgba(57, 197, 187, 0.24), transparent 46%),
-        radial-gradient(circle at 80% 34%, rgba(0, 240, 255, 0.16), transparent 42%),
-        radial-gradient(circle at 50% 62%, rgba(255, 46, 68, 0.12), transparent 48%),
-        linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 48%, var(--sky-low) 84%, #2E5699 100%);
+        radial-gradient(circle at 22% 24%, rgba(57, 197, 187, 0.30), transparent 46%),
+        radial-gradient(circle at 80% 34%, rgba(121, 255, 244, 0.18), transparent 42%),
+        radial-gradient(circle at 50% 62%, rgba(230, 30, 54, 0.16), transparent 48%),
+        linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 48%, var(--sky-low) 84%, #217B82 100%);
     }
 
-    /* Soft atmospheric background clouds */
     .nebula-clouds {
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(ellipse 520px 210px at 16% 68%, rgba(120, 175, 255, 0.16), transparent 70%),
-        radial-gradient(ellipse 620px 240px at 84% 62%, rgba(57, 197, 187, 0.14), transparent 70%),
-        radial-gradient(ellipse 460px 180px at 45% 28%, rgba(145, 195, 255, 0.10), transparent 72%);
+        radial-gradient(ellipse 520px 210px at 16% 68%, rgba(57, 197, 187, 0.22), transparent 70%),
+        radial-gradient(ellipse 620px 240px at 84% 62%, rgba(255, 59, 83, 0.14), transparent 70%),
+        radial-gradient(ellipse 460px 180px at 45% 28%, rgba(121, 255, 244, 0.14), transparent 72%);
       filter: blur(18px);
       animation: cloudDrift 16s ease-in-out infinite alternate;
       pointer-events: none;
     }
 
-    /* Vector celestial layer: orbital rings, dashed arcs, stars */
     .celestial-svg {
       position: absolute;
       inset: 0;
@@ -91,7 +89,6 @@
       pointer-events: none;
     }
 
-    /* Top Miku branding bar */
     .top-header {
       position: absolute;
       top: 44px;
@@ -109,16 +106,16 @@
       gap: 14px;
       padding: 10px 20px;
       border-radius: 999px;
-      background: rgba(11, 20, 48, 0.58);
+      background: rgba(7, 29, 34, 0.68);
       backdrop-filter: blur(10px);
-      border: 1.5px solid rgba(57, 197, 187, 0.45);
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35), 0 0 18px rgba(57, 197, 187, 0.2);
+      border: 1.5px solid rgba(57, 197, 187, 0.55);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35), 0 0 18px rgba(57, 197, 187, 0.28);
     }
 
     .tattoo-01 {
       display: inline-flex;
       align-items: center;
-      filter: drop-shadow(0 0 8px rgba(255, 46, 68, 0.7));
+      filter: drop-shadow(0 0 8px rgba(230, 30, 54, 0.8));
     }
 
     .brand-name {
@@ -126,8 +123,8 @@
       font-weight: 800;
       letter-spacing: 3px;
       text-transform: uppercase;
-      color: #FF465A;
-      text-shadow: 0 0 14px rgba(255, 46, 68, 0.65);
+      color: #FF3B53;
+      text-shadow: 0 0 14px rgba(230, 30, 54, 0.7);
     }
 
     .live-pill {
@@ -136,15 +133,15 @@
       gap: 10px;
       padding: 10px 20px;
       border-radius: 999px;
-      background: rgba(11, 20, 48, 0.58);
+      background: rgba(7, 29, 34, 0.68);
       backdrop-filter: blur(10px);
-      border: 1.5px solid rgba(255, 46, 68, 0.6);
+      border: 1.5px solid rgba(255, 59, 83, 0.7);
       color: #FFE4E8;
       font-size: 16px;
       font-weight: 800;
       letter-spacing: 1.8px;
       text-transform: uppercase;
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35), 0 0 16px rgba(230, 30, 54, 0.25);
     }
 
     .live-dot {
@@ -156,7 +153,6 @@
       animation: dotPulse 1.4s ease-in-out infinite;
     }
 
-    /* Centerpiece Starcloud Typography */
     .center-hero {
       position: absolute;
       inset: 0;
@@ -176,8 +172,8 @@
       font-weight: 600;
       letter-spacing: 14px;
       text-transform: lowercase;
-      color: rgba(236, 255, 255, 0.88);
-      text-shadow: 0 0 16px rgba(0, 240, 255, 0.45);
+      color: rgba(166, 255, 248, 0.92);
+      text-shadow: 0 0 16px rgba(57, 197, 187, 0.55);
       margin-bottom: 18px;
       padding-left: 14px;
     }
@@ -195,10 +191,10 @@
       font-size: 112px;
       font-weight: 700;
       letter-spacing: 2px;
-      background: linear-gradient(180deg, #FFF7C2 0%, #FFE27A 45%, #79FFF4 100%);
+      background: linear-gradient(180deg, #B8FFF8 0%, #39C5BB 55%, #FF6B7D 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 24px rgba(255, 232, 133, 0.45)) drop-shadow(0 0 42px rgba(57, 197, 187, 0.35));
+      filter: drop-shadow(0 0 24px rgba(57, 197, 187, 0.55)) drop-shadow(0 0 42px rgba(255, 59, 83, 0.30));
     }
 
     .title-line-2 {
@@ -208,9 +204,9 @@
       letter-spacing: 3px;
       color: #FFFFFF;
       text-shadow:
-        0 0 22px rgba(255, 255, 255, 0.65),
-        0 0 48px rgba(0, 240, 255, 0.55),
-        0 6px 24px rgba(10, 18, 42, 0.6);
+        0 0 22px rgba(255, 255, 255, 0.70),
+        0 0 48px rgba(57, 197, 187, 0.65),
+        0 6px 24px rgba(7, 29, 34, 0.7);
       margin-top: 4px;
     }
 
@@ -218,15 +214,15 @@
       margin-top: 34px;
       padding: 10px 26px;
       border-radius: 999px;
-      background: rgba(11, 20, 48, 0.46);
-      border: 1px solid rgba(57, 197, 187, 0.45);
+      background: rgba(7, 29, 34, 0.58);
+      border: 1px solid rgba(57, 197, 187, 0.55);
       font-size: 20px;
       font-weight: 700;
       letter-spacing: 3px;
       text-transform: uppercase;
       color: #D8FFFF;
-      text-shadow: 0 0 12px rgba(57, 197, 187, 0.7);
-      box-shadow: 0 0 24px rgba(0, 240, 255, 0.16);
+      text-shadow: 0 0 12px rgba(57, 197, 187, 0.75);
+      box-shadow: 0 0 24px rgba(57, 197, 187, 0.22);
     }
 
     .hero-eq {
@@ -239,15 +235,14 @@
     .hero-eq span {
       width: 6px;
       border-radius: 99px;
-      background: linear-gradient(180deg, var(--star-gold), var(--miku-cyan), var(--miku-pink));
-      box-shadow: 0 0 10px rgba(0, 240, 255, 0.6);
+      background: linear-gradient(180deg, var(--miku-pink), var(--miku-cyan), var(--miku-teal));
+      box-shadow: 0 0 10px rgba(57, 197, 187, 0.7);
       animation: eq 1.15s ease-in-out infinite;
     }
     .hero-eq span:nth-child(2n) { animation-delay: 0.18s; }
     .hero-eq span:nth-child(3n) { animation-delay: 0.38s; }
     .hero-eq span:nth-child(5n) { animation-delay: 0.6s; }
 
-    /* Fluffy Foreground Clouds at Bottom */
     .clouds-svg {
       position: absolute;
       left: 0;
@@ -266,7 +261,6 @@
       animation: cloudBob 6.5s ease-in-out infinite reverse;
     }
 
-    /* Bottom CTA Pills nestled above the clouds */
     .scene-cta-row {
       position: absolute;
       left: 0;
@@ -284,7 +278,7 @@
       gap: 10px;
       padding: 14px 26px;
       border-radius: 999px;
-      background: rgba(11, 20, 48, 0.86);
+      background: rgba(7, 29, 34, 0.88);
       backdrop-filter: blur(10px);
       border: 2px solid var(--miku-teal);
       font-size: 20px;
@@ -292,23 +286,22 @@
       letter-spacing: 1.5px;
       color: #FFFFFF;
       text-transform: uppercase;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 18px rgba(57, 197, 187, 0.32);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 18px rgba(57, 197, 187, 0.38);
     }
     .scene-cta.like {
       border-color: var(--miku-pink);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 18px rgba(255, 46, 68, 0.35);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 18px rgba(230, 30, 54, 0.42);
     }
     .scene-cta.share {
       border-color: var(--miku-cyan);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 18px rgba(0, 240, 255, 0.32);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 18px rgba(121, 255, 244, 0.35);
     }
 
-    /* Subtle Full-HD frame border */
     .outer-border {
       position: absolute;
       inset: 18px;
       border-radius: 30px;
-      border: 1.5px solid rgba(166, 255, 248, 0.25);
+      border: 1.5px solid rgba(57, 197, 187, 0.35);
       pointer-events: none;
       z-index: 7;
     }
@@ -327,58 +320,47 @@
   <div class="scene">
     <div class="nebula-clouds"></div>
 
-    <!-- Celestial Line Art, Orbits & Stars (inspired by Starcloud Denim + Miku accents) -->
     <svg class="celestial-svg" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Large top-right orbital arc -->
-      <circle cx="910" cy="250" r="370" stroke="rgba(255,255,255,0.42)" stroke-width="2" />
-      <circle cx="910" cy="250" r="415" stroke="rgba(57,197,187,0.32)" stroke-width="1.5" stroke-dasharray="14 18" class="orbit-spin-slow" />
+      <circle cx="910" cy="250" r="370" stroke="rgba(166,255,248,0.42)" stroke-width="2" />
+      <circle cx="910" cy="250" r="415" stroke="rgba(57,197,187,0.45)" stroke-width="1.5" stroke-dasharray="14 18" class="orbit-spin-slow" />
+      <circle cx="620" cy="860" r="520" stroke="rgba(255,255,255,0.26)" stroke-width="1.6" stroke-dasharray="80 24 14 24" />
+      <circle cx="170" cy="1450" r="320" stroke="rgba(166,255,248,0.36)" stroke-width="1.8" />
+      <circle cx="170" cy="1450" r="275" stroke="rgba(255,59,83,0.35)" stroke-width="1.4" stroke-dasharray="10 14" class="orbit-spin-rev" />
 
-      <!-- Large left sweeping dashed orbit -->
-      <circle cx="620" cy="860" r="520" stroke="rgba(255,255,255,0.28)" stroke-width="1.6" stroke-dasharray="80 24 14 24" />
-
-      <!-- Bottom-left orbital arc -->
-      <circle cx="170" cy="1450" r="320" stroke="rgba(255,255,255,0.36)" stroke-width="1.8" />
-      <circle cx="170" cy="1450" r="275" stroke="rgba(0,240,255,0.28)" stroke-width="1.4" stroke-dasharray="10 14" class="orbit-spin-rev" />
-
-      <!-- Star-in-circle badges -->
       <g transform="translate(154, 480)">
-        <circle cx="0" cy="0" r="32" stroke="rgba(255,255,255,0.65)" stroke-width="1.6" />
+        <circle cx="0" cy="0" r="32" stroke="rgba(166,255,248,0.75)" stroke-width="1.6" />
         <path d="M0 -18 L4 -4 L18 0 L4 4 L0 18 L-4 4 L-18 0 L-4 -4 Z" fill="#FFFFFF" />
       </g>
       <g transform="translate(924, 1080)">
-        <circle cx="0" cy="0" r="34" stroke="rgba(166,255,248,0.75)" stroke-width="1.6" />
-        <path d="M0 -19 L4.5 -4.5 L19 0 L4.5 4.5 L0 19 L-4.5 4.5 L-19 0 L-4.5 -4.5 Z" fill="#A6FFF8" />
+        <circle cx="0" cy="0" r="34" stroke="rgba(255,59,83,0.75)" stroke-width="1.6" />
+        <path d="M0 -19 L4.5 -4.5 L19 0 L4.5 4.5 L0 19 L-4.5 4.5 L-19 0 L-4.5 -4.5 Z" fill="#79FFF4" />
       </g>
 
-      <!-- Outlined stars -->
-      <path class="star-twinkle d1" d="M250 610 L256 623 L270 625 L260 634 L262 648 L250 641 L238 648 L240 634 L230 625 L244 623 Z" stroke="#FFE885" stroke-width="1.8" />
+      <path class="star-twinkle d1" d="M250 610 L256 623 L270 625 L260 634 L262 648 L250 641 L238 648 L240 634 L230 625 L244 623 Z" stroke="#FF5A6E" stroke-width="1.8" />
       <path class="star-twinkle d2" d="M770 535 L775 546 L787 548 L778 556 L780 568 L770 562 L760 568 L762 556 L753 548 L765 546 Z" stroke="#79FFF4" stroke-width="1.8" />
-      <path class="star-twinkle d3" d="M190 1245 L194 1254 L204 1255 L197 1262 L199 1272 L190 1267 L181 1272 L183 1262 L176 1255 L186 1254 Z" stroke="rgba(255,255,255,0.65)" stroke-width="1.5" />
+      <path class="star-twinkle d3" d="M190 1245 L194 1254 L204 1255 L197 1262 L199 1272 L190 1267 L181 1272 L183 1262 L176 1255 L186 1254 Z" stroke="rgba(255,255,255,0.70)" stroke-width="1.5" />
 
-      <!-- Filled glowing stars (gold + Miku cyan) -->
-      <path class="star-twinkle" d="M120 260 L127 275 L143 277 L131 288 L134 304 L120 296 L106 304 L109 288 L97 277 L113 275 Z" fill="#FFE885" />
-      <path class="star-twinkle d2" d="M510 385 L517 400 L533 402 L521 413 L524 429 L510 421 L496 429 L499 413 L487 402 L503 400 Z" fill="#FFE885" />
-      <path class="star-twinkle d1" d="M870 365 L877 380 L893 382 L881 393 L884 409 L870 401 L856 409 L859 393 L847 382 L863 380 Z" fill="#FFE885" />
-      <path class="star-twinkle d3" d="M315 1140 L321 1152 L334 1154 L324 1163 L327 1176 L315 1169 L303 1176 L306 1163 L296 1154 L309 1152 Z" fill="#FFE885" />
+      <path class="star-twinkle" d="M120 260 L127 275 L143 277 L131 288 L134 304 L120 296 L106 304 L109 288 L97 277 L113 275 Z" fill="#79FFF4" />
+      <path class="star-twinkle d2" d="M510 385 L517 400 L533 402 L521 413 L524 429 L510 421 L496 429 L499 413 L487 402 L503 400 Z" fill="#FF4D64" />
+      <path class="star-twinkle d1" d="M870 365 L877 380 L893 382 L881 393 L884 409 L870 401 L856 409 L859 393 L847 382 L863 380 Z" fill="#79FFF4" />
+      <path class="star-twinkle d3" d="M315 1140 L321 1152 L334 1154 L324 1163 L327 1176 L315 1169 L303 1176 L306 1163 L296 1154 L309 1152 Z" fill="#FF4D64" />
       <path class="star-twinkle d4" d="M775 1190 L780 1200 L791 1202 L783 1209 L785 1220 L775 1214 L765 1220 L767 1209 L759 1202 L770 1200 Z" fill="#79FFF4" />
 
-      <!-- 4-point sparkles -->
       <path class="star-twinkle d1" d="M830 1320 L833 1331 L844 1334 L833 1337 L830 1348 L827 1337 L816 1334 L827 1331 Z" fill="#FFFFFF" />
       <path class="star-twinkle d2" d="M360 320 L363 329 L372 332 L363 335 L360 344 L357 335 L348 332 L357 329 Z" fill="#79FFF4" />
-      <path class="star-twinkle d3" d="M640 1310 L643 1318 L651 1321 L643 1324 L640 1332 L637 1324 L629 1321 L637 1318 Z" fill="#FFE885" />
+      <path class="star-twinkle d3" d="M640 1310 L643 1318 L651 1321 L643 1324 L640 1332 L637 1324 L629 1321 L637 1318 Z" fill="#FF4D64" />
     </svg>
 
     <canvas id="miku-particles"></canvas>
 
-    <!-- Top Miku Header -->
     <div class="top-header">
       <div class="brand-lockup">
         <span class="tattoo-01" title="Hatsune Miku 01">
           <svg width="52" height="38" viewBox="0 0 120 88" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M12 18C12 9 19 4 29 4H34V22H26V15C22 15 20 17 20 22V50C20 55 22 57 26 57V49H34V67H29C19 67 12 62 12 53V18Z" fill="#FF2E44"/>
-            <path d="M40 4H45C55 4 62 9 62 18V53C62 62 55 67 45 67H40V49H48V57C52 57 54 55 54 50V22C54 17 52 15 48 15V22H40V4Z" fill="#FF2E44"/>
-            <path d="M92 4H106V67H94V22L82 34L73 25L92 4Z" fill="#FF2E44"/>
-            <rect x="10" y="76" width="98" height="7" rx="2" fill="#FF2E44"/>
+            <path d="M12 18C12 9 19 4 29 4H34V22H26V15C22 15 20 17 20 22V50C20 55 22 57 26 57V49H34V67H29C19 67 12 62 12 53V18Z" fill="#E61E36"/>
+            <path d="M40 4H45C55 4 62 9 62 18V53C62 62 55 67 45 67H40V49H48V57C52 57 54 55 54 50V22C54 17 52 15 48 15V22H40V4Z" fill="#E61E36"/>
+            <path d="M92 4H106V67H94V22L82 34L73 25L92 4Z" fill="#E61E36"/>
+            <rect x="10" y="76" width="98" height="7" rx="2" fill="#E61E36"/>
           </svg>
         </span>
         <span class="brand-name">AKEMISTIC</span>
@@ -386,7 +368,6 @@
       <div class="live-pill"><span class="live-dot"></span> LIVE NO TIKTOK</div>
     </div>
 
-    <!-- Center Dreamy Title -->
     <div class="center-hero">
       <div class="eyebrow" id="scene-eyebrow">right now</div>
       <div class="hero-title">
@@ -399,32 +380,28 @@
       </div>
     </div>
 
-    <!-- Fluffy Layered Foreground Clouds -->
     <svg class="clouds-svg" viewBox="0 0 1080 540" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-      <!-- Soft icy-teal cloud layer behind -->
-      <g class="cloud-bob-back" opacity="0.52">
-        <circle cx="90" cy="360" r="145" fill="#A9D6F5" />
-        <circle cx="240" cy="390" r="130" fill="#A9D6F5" />
-        <circle cx="410" cy="430" r="120" fill="#A9D6F5" />
-        <circle cx="670" cy="435" r="125" fill="#A9D6F5" />
-        <circle cx="845" cy="385" r="135" fill="#A9D6F5" />
-        <circle cx="1000" cy="350" r="150" fill="#A9D6F5" />
-        <rect x="0" y="400" width="1080" height="150" fill="#A9D6F5" />
+      <g class="cloud-bob-back" opacity="0.58">
+        <circle cx="90" cy="360" r="145" fill="#7DE8DF" />
+        <circle cx="240" cy="390" r="130" fill="#7DE8DF" />
+        <circle cx="410" cy="430" r="120" fill="#7DE8DF" />
+        <circle cx="670" cy="435" r="125" fill="#7DE8DF" />
+        <circle cx="845" cy="385" r="135" fill="#7DE8DF" />
+        <circle cx="1000" cy="350" r="150" fill="#7DE8DF" />
+        <rect x="0" y="400" width="1080" height="150" fill="#7DE8DF" />
       </g>
-      <!-- Crisp bright white foreground clouds -->
       <g class="cloud-bob-front">
-        <circle cx="55" cy="395" r="130" fill="#F8FDFF" />
-        <circle cx="195" cy="425" r="115" fill="#F8FDFF" />
-        <circle cx="330" cy="468" r="95" fill="#F8FDFF" />
-        <circle cx="540" cy="495" r="105" fill="#F8FDFF" />
-        <circle cx="755" cy="465" r="100" fill="#F8FDFF" />
-        <circle cx="900" cy="420" r="120" fill="#F8FDFF" />
-        <circle cx="1035" cy="390" r="135" fill="#F8FDFF" />
-        <rect x="0" y="455" width="1080" height="95" fill="#F8FDFF" />
+        <circle cx="55" cy="395" r="130" fill="#F4FFFF" />
+        <circle cx="195" cy="425" r="115" fill="#F4FFFF" />
+        <circle cx="330" cy="468" r="95" fill="#F4FFFF" />
+        <circle cx="540" cy="495" r="105" fill="#F4FFFF" />
+        <circle cx="755" cy="465" r="100" fill="#F4FFFF" />
+        <circle cx="900" cy="420" r="120" fill="#F4FFFF" />
+        <circle cx="1035" cy="390" r="135" fill="#F4FFFF" />
+        <rect x="0" y="455" width="1080" height="95" fill="#F4FFFF" />
       </g>
     </svg>
 
-    <!-- Bottom CTA Pills -->
     <div class="scene-cta-row">
       <div class="scene-cta">➕ SIGA</div>
       <div class="scene-cta like">♥ CURTA</div>
